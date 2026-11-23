@@ -65,5 +65,11 @@
   "xue2026scene": {
     "source": "Google Scholar author-linked publication detail, fetched 2026-11-03. Publisher direct access returned Access Denied; DOI not inferred.",
     "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQ0z_lgAAAAJ&citation_for_view=NQ0z_lgAAAAJ:0EnyYjriUFMC"
+  },
+  "xue2026communication": {
+    "source": "Discovered on the author's Google Scholar profile (NQ0z_lgAAAAJ) on 2026-11-23. Identity confirmed by full author list matching independent Crossref publisher-deposited metadata. Crossref records a Springer Nature Singapore ICIC 2026 conference book chapter in Lecture Notes in Computer Science (subtitle 'Advanced Intelligent Computing Technology and Applications'), pages 332--346, published online 2026-07-19, print 2027; year 2026 follows the online publication and Scholar/venue listing. No volume number in Crossref; DOI deposited.",
+    "url": "https://doi.org/10.1007/978-981-92-3381-6_27",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-981-92-3381-6_27",
+    "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQ0z_lgAAAAJ&pagesize=100&citation_for_view=NQ0z_lgAAAAJ:8k81kl-MbHgC"
   }
 }
