@@ -1,7 +1,7 @@
 {
   "scholar_id": "NQ0z_lgAAAAJ",
   "name": "Lingxiao Yang",
-  "citedby": 166,
+  "citedby": 168,
   "publications": {
     "NQ0z_lgAAAAJ:u5HHmVD_uO8C": {
       "bib": {
@@ -15,7 +15,7 @@
         "title": "TI-BIoV: Traffic Information Interaction for Blockchain-Based IoV with Trust and Incentive",
         "pub_year": "2023"
       },
-      "num_citations": 27
+      "num_citations": 28
     },
     "NQ0z_lgAAAAJ:IjCSPb-OGe4C": {
       "bib": {
@@ -64,7 +64,7 @@
         "title": "AC-BaaS: An Asynchronous Cross-Blockchain as a Service for the Internet of Things",
         "pub_year": "2026"
       },
-      "num_citations": 5
+      "num_citations": 6
     },
     "NQ0z_lgAAAAJ:YsMSGLbcyi4C": {
       "bib": {
@@ -145,5 +145,5 @@
     }
   },
   "source_url": "https://scholar.google.com/citations?user=NQ0z_lgAAAAJ",
-  "updated": "2026-11-20T08:15:10.819599+00:00"
+  "updated": "2026-11-23T09:25:29.685888+00:00"
 }
