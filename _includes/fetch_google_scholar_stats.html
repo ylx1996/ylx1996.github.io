@@ -11,7 +11,7 @@
                 .then(function (text) {
                     var entries = text.match(/^@(?:inproceedings|article|misc)\s*\{/gim) || [];
                     if (!entries.length) throw new Error('No bibliography entries.');
-                    paperCount.textContent = entries.length + '+ ';
+                    paperCount.textContent = (Math.floor(entries.length / 10) * 10) + '+ ';
                 })
                 .catch(function () {
                     // Keep the grammatical sentence without a count when unavailable.
