@@ -1,7 +1,7 @@
 {
   "scholar_id": "NQ0z_lgAAAAJ",
   "name": "Lingxiao Yang",
-  "citedby": 168,
+  "citedby": 169,
   "publications": {
     "NQ0z_lgAAAAJ:u5HHmVD_uO8C": {
       "bib": {
@@ -38,19 +38,19 @@
       },
       "num_citations": 11
     },
+    "NQ0z_lgAAAAJ:WF5omc3nYNoC": {
+      "bib": {
+        "title": "AsyncSC: An Asynchronous Sidechain for Multi-Domain Data Exchange in Internet of Things",
+        "pub_year": "2025"
+      },
+      "num_citations": 10
+    },
     "NQ0z_lgAAAAJ:d1gkVwhDpl0C": {
       "bib": {
         "title": "Generic-NFT: A Generic Non-Fungible Token Architecture for Flexible Value Transfer in Web3",
         "pub_year": "2023"
       },
       "num_citations": 10
-    },
-    "NQ0z_lgAAAAJ:WF5omc3nYNoC": {
-      "bib": {
-        "title": "AsyncSC: An Asynchronous Sidechain for Multi-Domain Data Exchange in Internet of Things",
-        "pub_year": "2025"
-      },
-      "num_citations": 9
     },
     "NQ0z_lgAAAAJ:9yKSN-GCB0IC": {
       "bib": {
@@ -145,5 +145,5 @@
     }
   },
   "source_url": "https://scholar.google.com/citations?user=NQ0z_lgAAAAJ",
-  "updated": "2026-11-23T09:25:29.685888+00:00"
+  "updated": "2026-11-28T08:10:50.161189+00:00"
 }
