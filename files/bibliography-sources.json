@@ -1,48 +1,65 @@
 {
   "yang2019abnormal": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/nana.2019.00083, NaNA 2019, pages 452--457, full author list matches; DOI added. Crossref and Semantic Scholar both spell the published title 'An Abnormal Transaction Detection Mechanim on Bitcoin' (publisher typo); the corrected spelling 'Mechanism' is retained per the Google Scholar profile and the site's Publications page.",
+    "metadata_url": "https://api.crossref.org/works?query.title=An%20Abnormal%20Transaction%20Detection%20Mechanism%20on%20Bitcoin&query.author=Lingxiao%20Yang&rows=5&select=DOI,title,author,published,container-title,page"
   },
   "ma2022link": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/nana56854.2022.00094, NaNA 2022, pages 511--516, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/nana56854.2022.00094"
   },
   "yang2023generic": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref metadata for the TechRxiv preprint verified 2026-12-03: DOI 10.36227/techrxiv.20486610, posted 2023-03-21, title and full author list match; DOI and URL added. Kept as a @misc preprint record.",
+    "metadata_url": "https://api.crossref.org/works/10.36227/techrxiv.20486610",
+    "url": "https://www.techrxiv.org/articles/preprint/Generic-NFT_A_Generic_Non-Fungible_Token_Architecture_for_Flexible_Value_Transfer_in_Web3/20486610"
   },
   "tong2020b": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/nana51271.2020.00043, NaNA 2020, pages 206--212, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works?query.title=B-SDN%3A%20A%20Novel%20Blockchain-based%20Software%20Defined%20Network%20Architecture&query.author=Wei%20Tong&rows=5&select=DOI,title,author,published,container-title,page"
   },
   "yang2020secure": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/nana51271.2020.00051, NaNA 2020, pages 259--264, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/nana51271.2020.00051"
   },
   "hui2021takap": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1049/cje.2021.05.010, Chinese Journal of Electronics 30(4):686--696, July 2021, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1049/cje.2021.05.010"
   },
   "yang2023optimal": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/icdcs57875.2023.00087, ICDCS 2023, pages 692--702, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/ICDCS57875.2023.00087"
   },
   "ma2023link": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Existing repository bibliography; formatting normalized. Verified 2026-12-03 against Google Scholar profile listing (volume 39, issue 6, 2023); page range not obtainable — JISE search portal and Crossref lack this record, and Scholar detail pages were captcha-blocked. Pages left out rather than inferred.",
+    "metadata_url": "https://scholar.google.com/citations?user=NQ0z_lgAAAAJ&hl=en"
   },
   "tong2023ti": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/jiot.2023.3300840, IEEE Internet of Things Journal 10(24):21528--21543, 2023, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/jiot.2023.3300840"
   },
   "li2024blockchain": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/nana63151.2024.00062, NaNA 2024, pages 333--338, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/nana63151.2024.00062"
   },
   "dong2024survey": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Springer official citation and Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1007/978-981-96-1411-0_11, BlockSys 2024 proceedings, published 2025, pages 133--146 (was 133--147, year 2024); year and pages corrected, DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1007/978-981-96-1411-0_11",
+    "url": "https://link.springer.com/chapter/10.1007/978-981-96-1411-0_11"
   },
   "yang2025asyncsc": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/infocom55648.2025.11044780, IEEE INFOCOM 2025, pages 1--10, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/INFOCOM55648.2025.11044780"
   },
   "yang2025hicocs": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/tc.2025.3558001, IEEE Transactions on Computers 74(7):2168--2182, 2025, full author list matches; DOI added.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/tc.2025.3558001"
   },
   "yang2025share": {
-    "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
+    "source": "arXiv record verified 2026-12-03: arXiv:2501.04236, submitted 2025-01-08 (v1), title and full seven-author list match; kept as a @misc preprint record.",
+    "metadata_url": "https://arxiv.org/abs/2501.04236"
   },
   "yang2025acbaas": {
-    "source": "User-confirmed journal metadata, 2026-11-03; IEEE document 11314793.",
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.1109/tsc.2025.3647639, IEEE Transactions on Services Computing 19(1):86--99, 2026, IEEE document 11314793, full author list matches; DOI added. Earlier user-confirmed journal metadata, 2026-11-03.",
+    "metadata_url": "https://api.crossref.org/works/10.1109/tsc.2025.3647639",
     "url": "https://ieeexplore.ieee.org/document/11314793/"
   },
   "guo2025mhcertchain": {
@@ -55,16 +72,18 @@
     "source": "Existing repository bibliography; formatting normalized without adding unverified publication fields."
   },
   "yang2026cross": {
-    "source": "User-confirmed acceptance, title and full author list, 2026-10-27; proceedings pages and DOI not yet supplied.",
+    "source": "User-confirmed acceptance, title and full author list, 2026-10-27; proceedings pages and DOI not yet supplied. Re-checked 2026-12-03: NSS 2026 accepted-papers page (nsclab.org/nss2026/list.html) still shows 'TBD'; no metadata added.",
     "url": "https://nsclab.org/nss2026/"
   },
   "xue2026aoi": {
-    "source": "Google Scholar author-linked publication detail, fetched 2026-11-03. Publisher direct access returned Access Denied; DOI not inferred.",
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQ0z_lgAAAAJ&citation_for_view=NQ0z_lgAAAAJ:hqOjcs7Dif8C"
+    "source": "MDPI publisher page and Crossref metadata verified 2026-12-03: DOI 10.3390/electronics15091875, Electronics 15(9):1875, published 2026; title spacing corrected to publisher form 'AoI- and DS-Enhanced...' and DOI added. Earlier Google Scholar author-linked detail fetched 2026-11-03.",
+    "metadata_url": "https://www.mdpi.com/2079-9292/15/9/1875",
+    "url": "https://doi.org/10.3390/electronics15091875"
   },
   "xue2026scene": {
-    "source": "Google Scholar author-linked publication detail, fetched 2026-11-03. Publisher direct access returned Access Denied; DOI not inferred.",
-    "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NQ0z_lgAAAAJ&citation_for_view=NQ0z_lgAAAAJ:0EnyYjriUFMC"
+    "source": "Crossref publisher-deposited metadata verified 2026-12-03: DOI 10.3390/electronics15163661, Electronics 15(16), issue 16, published 2026-08-17, article number 3661, title and full author list match; DOI added. Earlier Google Scholar author-linked detail fetched 2026-11-03.",
+    "metadata_url": "https://api.crossref.org/works/10.3390/electronics15163661",
+    "url": "https://doi.org/10.3390/electronics15163661"
   },
   "xue2026communication": {
     "source": "Discovered on the author's Google Scholar profile (NQ0z_lgAAAAJ) on 2026-11-23. Identity confirmed by full author list matching independent Crossref publisher-deposited metadata. Crossref records a Springer Nature Singapore ICIC 2026 conference book chapter in Lecture Notes in Computer Science (subtitle 'Advanced Intelligent Computing Technology and Applications'), pages 332--346, published online 2026-07-19, print 2027; year 2026 follows the online publication and Scholar/venue listing. No volume number in Crossref; DOI deposited.",
