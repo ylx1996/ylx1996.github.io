@@ -13,7 +13,7 @@
 - *2017.07 - 2021.12*, 智能服务交易与监管技术研究, 2017YFB1400700, 38M CNY, participant (core research team member).
 
 ## Provincial and Ministerial Projects (省部级项目)
-- *2027.01 - 2028.12*, [跨域数据异步因果一致性保障方法研究](https://rst.shaanxi.gov.cn/sy/tzgg/202611/t20261116_3725296.html?sessionid=), 陕西省博士后科研资助项目, 50K CNY, principal investigator.
+- *2027.01 - 2028.12*, 跨域数据异步因果一致性保障方法研究, 陕西省博士后科研资助项目, 50K CNY, principal investigator.
 - *2023.03 - 2030.03*, 区块链技术应用与评测（教育部工程研究中心）, 12M CNY, member.
 
 ## Laboratory and University Projects (实验室/校级项目)
