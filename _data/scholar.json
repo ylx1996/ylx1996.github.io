@@ -1,7 +1,7 @@
 {
   "scholar_id": "NQ0z_lgAAAAJ",
   "name": "Lingxiao Yang",
-  "citedby": 169,
+  "citedby": 170,
   "publications": {
     "NQ0z_lgAAAAJ:u5HHmVD_uO8C": {
       "bib": {
@@ -15,7 +15,7 @@
         "title": "TI-BIoV: Traffic Information Interaction for Blockchain-Based IoV with Trust and Incentive",
         "pub_year": "2023"
       },
-      "num_citations": 28
+      "num_citations": 27
     },
     "NQ0z_lgAAAAJ:IjCSPb-OGe4C": {
       "bib": {
@@ -29,14 +29,14 @@
         "title": "HiCoCS: High Concurrency Cross-Sharding on Permissioned Blockchains",
         "pub_year": "2025"
       },
-      "num_citations": 11
+      "num_citations": 12
     },
     "NQ0z_lgAAAAJ:2osOgNQ5qMEC": {
       "bib": {
         "title": "Secure Off-chain Payment in Consortium Blockchain System",
         "pub_year": "2020"
       },
-      "num_citations": 11
+      "num_citations": 12
     },
     "NQ0z_lgAAAAJ:WF5omc3nYNoC": {
       "bib": {
@@ -145,5 +145,5 @@
     }
   },
   "source_url": "https://scholar.google.com/citations?user=NQ0z_lgAAAAJ",
-  "updated": "2026-12-14T08:10:23.706561+00:00"
+  "updated": "2026-12-21T08:10:20.238730+00:00"
 }
