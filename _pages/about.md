@@ -1,25 +1,16 @@
----
-permalink: /
-title: ""
-excerpt: ""
-author_profile: true
-mathjax: false
-redirect_from: 
-  - /about/
-  - /about.html
----
+{% include_relative _pages/includes/intro.md %}
 
-<span class='anchor' id='about-me'></span>
-{% include_relative includes/intro.md %}
+<div class="overview">
+{% include_relative _pages/includes/research.md %}
+{% include_relative _pages/includes/news.md %}
+</div>
 
-{% include_relative includes/news.md %}
+{% include_relative _pages/includes/pub.md %}
 
-{% include_relative includes/pub.md %}
+{% include_relative _pages/includes/projects.md %}
 
-{% include_relative includes/projects.md %}
+{% include_relative _pages/includes/team.md %}
 
-{% include_relative includes/honers.md %}
+{% include_relative _pages/includes/honers.md %}
 
-{% include_relative includes/others.md %}
-
-{% include_relative includes/team.md %}
+{% include_relative _pages/includes/others.md %}

@@ -1,0 +1,12 @@
+---
+layout: default
+permalink: /
+title: "Lingxiao Yang (杨凌霄)"
+mathjax: false
+redirect_from:
+  - /about/
+  - /about.html
+---
+{% comment %}include_relative resolves from this page, so both files stay inside the safe Jekyll source tree.{% endcomment %}
+{% capture bibliography %}{% include_relative files/lxyang-260205.bib %}{% endcapture %}
+{% include_relative _pages/about.md %}

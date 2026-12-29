@@ -1,47 +1,33 @@
----
-layout: compress
----
-
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-
-  <!-- <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script> -->
-
   <body>
-
-    {% include browser-upgrade.html %}
+    <a href="#about-me" class="skip">Skip to content</a>
     {% include masthead.html %}
-
-    <div id="main" role="main">
-      {% include sidebar.html %}
-    
-      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-        <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
-            {{ content }}
-          </section>
-        </div>
-      </article>
-    </div>
-
-    {% include scripts.html %}
-
-    <!-- BibTeX Modal -->
-    <div id="bibModal" class="bib-modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
-      <div style="background:var(--surface, white); margin:10% auto; padding:20px; border-radius:8px; width:90%; max-width:720px; max-height:80vh; overflow:auto; box-shadow:0 4px 20px rgba(0,0,0,0.3);">
-        <span class="bib-close" style="float:right; font-size:32px; cursor:pointer; color:#aaa;">&times;</span>
-        <h3 style="margin-top:0;">BibTeX Citation</h3>
-        <pre id="bibContent" style="background:var(--code-bg, #f6f8fa); padding:15px; overflow:auto; white-space:pre-wrap; font-family:monospace;"><code></code></pre>
-        <button id="copyBib" style="margin-top:10px; padding:8px 16px; background:var(--primary, #9f7aea); color:white; border:none; border-radius:4px; cursor:pointer;">Copy to Clipboard</button>
+    <main id="about-me" class="wrap" tabindex="-1">{{ content }}</main>
+    <footer class="wrap">
+      <div>
+        <strong>{{ site.author.name }}</strong>
+        <p>Shaanxi Normal University · Xi’an, China</p>
+        <a href="#about-me">Back to top {% include icon.html name='arrow-up' %}</a>
       </div>
-    </div>
-
-    <script src="{{ '/assets/js/bib-modal.js' | relative_url }}"></script>
-
+      <details class="visitors">
+        <summary>Visitor map {% include icon.html name='angle-down' %}</summary>
+        <iframe class="visitor-map-frame" title="Visitor map" loading="lazy" src="{{ '/visitors/' | relative_url }}" width="240" height="200"></iframe>
+      </details>
+    </footer>
+    <dialog id="bibModal" closedby="any" aria-labelledby="bibTitle">
+      <form method="dialog"><h2 id="bibTitle">BibTeX</h2><button aria-label="Close citation" title="Close" autofocus>{% include icon.html name='times' %}</button></form>
+      <pre tabindex="0"></pre>
+      <button class="action" id="copyBibBtn" aria-live="polite">{% include icon.html name='copy' %}<span>Copy BibTeX</span></button>
+    </dialog>
+    <dialog id="figureModal" closedby="any" aria-label="Publication image">
+      <form method="dialog"><button aria-label="Close image" title="Close" autofocus>{% include icon.html name='times' %}</button></form>
+      <img alt="">
+    </dialog>
+    {% include scripts.html %}
   </body>
 </html>

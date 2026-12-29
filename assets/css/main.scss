@@ -1,770 +1,326 @@
 ---
 ---
 
-// =======================================================
-// 1. 基础设置与 Imports
-// =======================================================
+@import 'vendor/font-awesome/solid';
+@import 'vendor/font-awesome/mixins';
+@import 'vendor/font-awesome/core';
+// Only emit rules for icons used on the homepage.
+$icons: (angle-down: $fa-var-angle-down, arrow-right: $fa-var-arrow-right,
+  arrow-up: $fa-var-arrow-up, award: $fa-var-award, bars: $fa-var-bars,
+  copy: $fa-var-copy, cube: $fa-var-cube, envelope: $fa-var-envelope,
+  exchange-alt: $fa-var-exchange-alt, project-diagram: $fa-var-project-diagram,
+  search-plus: $fa-var-search-plus, shield-alt: $fa-var-shield-alt,
+  times: $fa-var-times, sun: $fa-var-sun, moon: $fa-var-moon);
+@each $name, $code in $icons { .fa-#{$name}::before { content: fa-content($code); } }
 
-// 强制全局亮模式 + 高对比
-body, html {
-  background: #ffffff !important;
-  color: #222222 !important;
-  font-family: system-ui, -apple-system, sans-serif;
-}
+$ink: #142d51;
+$blue: #00369f;
+$muted: #545c67;
+$rule: #d9e1ec;
+$tint: #f2f6fc;
+$serif: Georgia, 'Times New Roman', 'Songti SC', SimSun, serif;
 
-// 引入 Jekyll Theme 的核心模块
-@import "vendor/breakpoint/breakpoint";
-@import "variables";
-@import "mixins";
-@import "vendor/susy/susy";
-
-@import "reset";
-@import "base";
-
-@import "utilities";
-@import "animations";
-@import "tables";
-@import "buttons";
-@import "notices";
-@import "masthead";
-@import "navigation";
-@import "footer";
-@import "syntax";
-
-@import "forms";
-
-@import "page";
-@import "archive";
-@import "sidebar";
-
-@import "vendor/font-awesome/fontawesome";
-@import "vendor/font-awesome/solid";
-@import "vendor/font-awesome/brands";
-@import "vendor/magnific-popup/magnific-popup";
-@import "print";
-
-// 锚点定位偏移
-$scroll_offset : 2em;
-h1:before, .anchor:before { 
-  content: ''; 
-  display: block; 
-  position: relative; 
-  width: 0; 
-  height: $scroll_offset; 
-  margin-top: -$scroll_offset;
-}
-
-// =======================================================
-// 2. BibTeX Popover 气泡弹窗样式
-// =======================================================
-#bibPopover {
-  display: none; 
-  position: absolute;
-  z-index: 9999;
-  width: 500px;
-  max-width: 90vw;
-  background: #ffffff;
-  border: 1px solid #e1e4e8;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  padding: 0;
-  text-align: left;
-}
-
-#bibPopover::before, #bibPopover::after {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 0;
-  height: 0;
-  border-style: solid;
-}
-
-#bibPopover::before {
-  top: -11px;
-  left: 20px;
-  border-width: 0 11px 11px 11px;
-  border-color: transparent transparent #e1e4e8 transparent;
-}
-
-#bibPopover::after {
-  top: -10px;
-  left: 21px;
-  border-width: 0 10px 10px 10px;
-  border-color: transparent transparent #ffffff transparent;
-}
-
-.bib-popover-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 15px;
-  background: #f6f8fa;
-  border-bottom: 1px solid #e1e4e8;
-  border-radius: 8px 8px 0 0;
-  font-size: 13px;
-  font-weight: bold;
-  color: #24292e;
-}
-
-.bib-popover-content {
-  padding: 15px;
-  background: #ffffff;
-  border-radius: 0 0 8px 8px;
-}
-
-.bib-popover-code {
-  display: block;
-  background: #ffffff;
-  color: #24292e;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  font-size: 12px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  word-break: break-all;
-  border: none;
+* { box-sizing: border-box; }
+html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+body {
   margin: 0;
-  padding: 0;
-  max-height: 300px;
-  overflow-y: auto;
+  background: white;
+  color: #282e36;
+  font: 16px/1.55 'Segoe UI', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow-wrap: break-word;
 }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #245ebf; outline-offset: 3px; }
+main:focus { outline: none; }
+button, select { color: inherit; font: inherit; }
+button { border: 0; padding: 0; background: none; }
+summary, button, select { cursor: pointer; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+img { display: block; max-width: 100%; height: auto; }
+.icon { flex: none; text-align: center; width: 20px; font-size: .95rem; }
+a, button, summary { color: $blue; text-decoration: none; }
+a:hover, .paper-links button:hover { text-decoration: underline; text-underline-offset: .2em; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { font: bold 1.84rem/1.16 $serif; color: $ink; }
+h2 { margin-bottom: 16px; }
+h3 { font-size: 1.05rem; line-height: 1.38; color: $ink; font-weight: 600; }
+h2 span, h3 span { color: $muted; font: 500 .9rem/1.5 'Microsoft YaHei', sans-serif; margin-left: .5em; }
+strong { color: $ink; font-weight: 600; }
+ul { padding-left: 1.25em; }
+li + li { margin-top: 8px; }
+li::marker { color: #7693b9; }
+p + p, p + h3, h3 + p { margin-top: .65em; }
+.wrap { width: calc(100% - 88px); max-width: 1112px; margin: 0 auto; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 5; background: white; padding: 10px; }
+.narrow { display: none; }
 
-#copyBibBtn {
-  background-color: #2ea44f;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 4px 10px;
-  font-size: 11px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#copyBibBtn:hover {
-  background-color: #2c974b;
-}
-
-// =======================================================
-// 3. YLX Custom Styles: 全局样式覆盖 + 组件美化
-// =======================================================
-
-/* --- 0. 导航栏背景修复 (新增：解决导航栏变黑问题) --- */
+// The header uses a stable height so hash navigation can reserve its space.
 .masthead {
-  background-color: #ffffff !important;
-  border-bottom: 1px solid #eeeeee; /* 加条淡灰线区分内容 */
+  position: sticky; top: 0; z-index: 3; background: #fff;
+  border-top: 3px solid $blue; border-bottom: 1px solid $rule;
+  .wrap, nav, summary span.wide { display: flex; align-items: center; }
+  .wrap { height: 66px; justify-content: space-between; }
+  .school { width: 285px; max-width: 33%; }
+  nav { gap: 28px; font-size: .96rem; font-weight: 600; }
+  nav > a, summary { padding: 10px 0; color: $ink; }
+  nav > a:hover, summary:hover { color: $blue; }
+  .icon { width: 16px; margin-left: 4px; }
 }
-.greedy-nav {
-  background-color: #ffffff !important;
-}
-
-/* --- 1. 链接颜色修复 (包含导航栏、侧边栏) --- */
-
-/* 定义这些区域的链接默认颜色为黑色 */
-a, 
-.masthead a, 
-.greedy-nav a,
-.sidebar a,
-.page__content a, 
-p a,
-li a {
-  color: #222222 !important; 
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-/* 定义悬停时为蓝色 */
-a:hover, 
-.masthead a:hover, 
-.greedy-nav a:hover,
-.sidebar a:hover,
-.page__content a:hover,
-p a:hover,
-li a:hover {
-  color: #0000EE !important;
-  text-decoration: underline;
+.nav-more, .contact { position: relative; }
+#theme { width: 40px; height: 42px; margin: 0 -9px; color: $ink; }
+#theme .icon { margin: 0; font-size: 1rem; }
+html[data-theme='light'] .fa-sun, html:not([data-theme='light']) .fa-moon { display: none; }
+.popover {
+  position: absolute; z-index: 2; top: calc(100% + 5px); right: 0;
+  width: max-content; max-width: calc(100vw - 40px); max-height: 75vh; overflow: auto;
+  border: 1px solid $rule; border-radius: 6px; padding: 6px;
+  background: white; box-shadow: 0 8px 25px rgba(17,40,70,.12);
+  a { display: block; padding: 9px 14px; color: $ink; font-weight: 500; }
+  a:hover { text-decoration: none; background: $tint; color: $blue; }
+  .narrow { display: none; }
 }
 
-/* Project links stay visually quiet until the pointer is over them. */
-.projects-list a,
-.projects-list a:visited {
-  color: inherit !important;
-  text-decoration: none !important;
+// Portrait, affiliation and academic profiles.
+.profile {
+  display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center;
+  padding: 34px 0 31px; gap: 12px 38px;
+  h1 { font-size: 3rem; }
+  h1 span { display: inline-block; font: 500 .56em/1.4 'Songti SC', SimSun, serif; margin-left: .2em; }
+  .role { font-size: 1.12rem; font-weight: 600; margin: 4px 0 0; color: $blue; }
+  .role span { padding: 0 .22em; }
+  .affiliation { margin: 1px 0 0; color: $muted; }
+  .bio { max-width: 83ch; line-height: 1.55; font-size: 1.06rem; }
+  .bio a { font-weight: 600; white-space: nowrap; }
+}
+.portrait {
+  position: relative; perspective: 800px; aspect-ratio: 3 / 4; width: 100%; grid-row: span 3;
+  .flipper { display: block; position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .28s ease-in-out; }
+  img { position: absolute; inset: 0; height: 100%; width: 100%; backface-visibility: hidden; object-fit: cover; border-radius: 6px; }
+  img + img, &.flipped .flipper { transform: rotateY(180deg); }
+}
+.profiles, .profiles > a, .profiles summary, .actions, .action, .section-head, .archive summary, footer summary, .address {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.profiles {
+  font-size: .94rem; font-weight: 600; gap: 4px 21px;
+  > a, summary { min-height: 34px; }
+  .ai { font-size: 1.21em; }
+  .ai-orcid { color: #578415; }
+  .ai-researchgate { color: #007d78; }
+  .icon { width: 18px; }
+  .join { margin-left: auto; }
+  .join span { font-weight: 500; font-size: .94em; }
+  .contact summary:hover { text-decoration: underline; }
+  .popover { left: 0; right: auto; padding: 11px 15px; user-select: all; color: $ink; }
+}
+#google-scholar-citations { color: $muted; font-size: .9em; font-weight: 400; }
+
+// Research and news share a row on large screens.
+.overview, .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; }
+.overview, main > section:not(.profile), .background { border-top: 1px solid $rule; padding: 28px 0 30px; }
+.overview { grid-template-columns: 46fr 54fr; gap: 6%; }
+.overview h2 { margin-bottom: 12px; }
+#research {
+  details { border-bottom: 1px solid #e6ecf3; }
+  details:last-child { border: none; }
+  summary { display: flex; align-items: center; gap: 11px; padding: 7px 0; font-weight: 600; color: $ink; }
+  summary::after { content: '+'; margin-left: auto; color: $muted; font: 1.1rem/1.2 system-ui; }
+  details[open] summary::after { content: '−'; }
+  .icon, summary:hover, details[open] summary { color: $blue; }
+  p { margin: 0 0 9px 31px; font-size: .95rem; }
+  details:last-child p { margin-bottom: 0; }
+}
+.timeline, .grants { list-style: none; padding: 0; }
+.timeline {
+  li { display: grid; grid-template-columns: 74px 1fr; column-gap: 15px; }
+  li + li { margin-top: 13px; }
+  li > :first-child { color: $muted; font-size: .9rem; font-variant-numeric: tabular-nums; line-height: 1.7; }
+  a { font-weight: 500; }
+}
+#-news .timeline { padding-top: 7px; }
+#-news strong, .award { color: #935314; font-weight: 600; }
+.archive, footer .visitors {
+  margin-top: 12px;
+  summary { font-size: .94rem; font-weight: 600; padding: 6px 0; width: fit-content; max-width: 100%; }
+  summary:hover { text-decoration: underline; }
+  .icon { width: 16px; }
+  &[open] summary .icon { transform: rotate(180deg); }
+  ul { margin: 8px 0 14px; }
 }
 
-.projects-list a:hover,
-.projects-list a:focus-visible {
-  color: #0000EE !important;
-  text-decoration: underline !important;
+// Publications use the same article in both reading modes.
+.section-head { justify-content: space-between; margin-bottom: 18px; gap: 12px; }
+.section-head h2 { margin: 0; }
+.actions { gap: 12px; font-size: .93rem; }
+.action, #show-all, select {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px;
+  font-weight: 600; padding: 5px 13px; border: 1px solid #bdcce3; border-radius: 5px;
+  .icon { width: 16px; font-size: .82rem; }
+  &:hover { background: $tint; text-decoration: none; border-color: $blue; }
+}
+.action { background: $blue; color: white; border-color: $blue; }
+.action:hover { background: #002772; }
+select { color: $ink; background: white; font-weight: 400; padding: 5px 8px; max-width: 100%; }
+#filters { margin-bottom: 16px; color: $muted; }
+#filters .actions { margin-top: 12px; }
+article {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 32px;
+  padding: 23px 0; border-top: 1px solid #e0e7f1;
+  h3 { font-size: 1.24rem; line-height: 1.35; margin: 4px 0 7px; }
+  h3 a { color: $ink; }
+  h3 a:hover { color: $blue; }
+  .authors, .contribution { font-size: .96rem; line-height: 1.5; margin: 4px 0; }
+  .authors { color: $muted; }
+  .authors strong { white-space: nowrap; }
+}
+#papers:not(.compact) article:first-child { padding-top: 8px; border: none; }
+#papers:not(.compact) article.featured:not(:has(+ .featured)) { padding-bottom: 0; }
+.venue, .award { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.venue { color: $blue; font-size: .9rem; font-weight: 700; }
+.award { gap: 5px; letter-spacing: 0; }
+.award .icon { width: 18px; }
+.paper-figure {
+  position: relative; display: block; aspect-ratio: 1.55; cursor: zoom-in;
+  img { width: 100%; height: 100%; position: absolute; object-fit: contain; }
+  .icon { position: absolute; right: 0; bottom: 0; width: 25px; line-height: 25px; border-radius: 3px; background: #fff; color: $muted; }
+  &:hover .icon { background: $blue; color: #fff; }
+}
+.paper-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 5px; font-size: .94rem; font-weight: 600; }
+.paper-links > * { line-height: 2; }
+.compact {
+  article { display: block; padding: 15px 0; }
+  .paper-figure, .contribution { display: none; }
+  h3 { font-size: 1.08rem; }
+  .paper-links { margin: 0; }
 }
 
-/* 特殊修正：导航栏标题 */
-.site-title {
-  color: #222222 !important;
+// Funding, teaching and service.
+.grants {
+  margin-top: 6px;
+  li { display: grid; align-items: baseline; grid-template-columns: 168px 1fr auto; gap: 15px; margin: 0; padding: 13px 0; }
+  li + li { border-top: 1px solid #e4eaf2; }
+  p, li > span { color: $muted; font-size: .93rem; font-variant-numeric: tabular-nums; }
+  li > span:last-child { font-weight: 600; color: $ink; }
 }
+#-projects .archive { margin-top: 6px; }
+.address { color: $ink; font-weight: 600; user-select: all; }
+.lab-logo { width: 5em; display: inline-block; vertical-align: -.1em; }
+.background { grid-template-columns: 55fr 45fr; }
+.degrees li { grid-template-columns: 145px 1fr; }
+.background p { font-size: .95rem; margin-top: 14px; }
+footer.wrap { border-top: 1px solid $rule; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 23px 0; color: $muted; font-size: .94rem; }
+footer .visitors { margin: 0; }
+.visitor-map-frame { border: 0; max-width: 100%; }
 
-/* --- 2. 统一 Badge (小方块) 样式 --- */
-.badge, 
-.page__content li > code,
-.page__content p > code {
-  display: inline-block;
-  padding: 3px 6px;       
-  font-size: 11px;        
-  font-weight: 600;       
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1;         
-  color: #ffffff !important;
-  background-color: #00369f !important;
-  border-radius: 4px !important;
-  vertical-align: middle; 
-  margin-right: 5px;     
-  box-shadow: none;       
-  border: none;
-  position: relative; 
-  top: -1px;
+dialog {
+  padding: 20px; max-width: calc(100% - 30px); max-height: 92vh; color: $ink;
+  border: none; border-radius: 8px; box-shadow: 0 12px 60px rgba(15,35,63,.22);
+  &::backdrop { background: rgba(12,29,53,.6); }
+  form { display: flex; align-items: center; gap: 8px; }
+  h2 { margin: 0; font-size: 1.5rem; }
+  form button { margin-left: auto; line-height: 1; width: 42px; height: 42px; color: $ink; }
+  form button .icon { font-size: 1.16rem; }
+  form button:hover { background: $tint; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: $tint; padding: 15px; max-height: 55vh; overflow: auto; font: 14px/1.6 Consolas, monospace; }
 }
+#bibModal { width: 680px; }
+#figureModal { padding: 8px 15px 16px; }
+#figureModal img { max-height: 78vh; object-fit: contain; }
 
-/* 修正：Paper Box 图片上方的 Badge */
-.paper-box .paper-box-image .badge {
-    margin: 0 0 8px 0 !important;
-    padding: 4px 8px; 
-    top: auto; 
-    font-size: 12px;
+@media (max-width: 1080px) {
+  .wrap { width: calc(100% - 60px); }
+  .masthead nav { gap: 19px; }
+  .profile { gap: 7px 27px; grid-template-columns: 161px 1fr; }
+  .profiles { gap: 2px 15px; }
+  .profiles .join { margin-left: 0; }
+  .overview, .columns { gap: 4%; }
+  article { grid-template-columns: 205px minmax(0, 1fr); gap: 25px; }
 }
-
-/* --- 3. Paper Box 组件 --- */
-.paper-box {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  padding: 24px;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  border: 1px solid #f2f2f2;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-    border-color: #e6e6e6;
-    z-index: 1;
-  }
-
-  .paper-box-image {
-    width: 100%;
-    margin-bottom: 15px; 
-    
-    & > div {
-       width: 100%;
-       display: flex;
-       flex-direction: column;
-       align-items: flex-start;
-       border: none !important; 
-       border-radius: 0;
-    }
-
-    img {
-       display: block;
-       width: 100%;
-       height: auto;
-       object-fit: cover;
-       border-radius: 6px;
-       border: 1px solid #eee;
-       box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    }
-  }
-
-  .paper-box-text {
-    width: 100%;
-    
-    h3, a {
-        font-weight: 700;
-        font-size: 1.1em;
-        line-height: 1.4;
-        margin-bottom: 6px;
-        display: inline;
-    }
-    
-    p {
-        margin-bottom: 8px;
-        color: #586069;
-        font-size: 0.95em;
-        line-height: 1.6;
-        text-align: justify;
-        text-justify: inter-word;
-        hyphens: auto;
-    }
-  }
-
-  @include breakpoint($medium) {
-    flex-direction: row;
-    align-items: flex-start;
-    
-    .paper-box-image {
-      flex: 0 0 240px;
-      max-width: 240px;
-      margin-bottom: 0;
-      margin-right: 24px;
-    }
-    
-    .paper-box-text {
-      flex: 1;
-    }
-  }
+@media (max-width: 920px) {
+  .masthead .wrap { height: 58px; }
+  .masthead .school { max-width: 55%; }
+  .masthead nav .wide, .masthead nav summary span.wide { display: none; }
+  .masthead .narrow { display: block; }
+  .masthead nav summary { text-align: center; width: 42px; margin-right: -9px; }
+  .masthead .icon { width: 22px; font-size: 1.16rem; margin: 0; vertical-align: middle; }
+  .profile { grid-template-columns: 138px 1fr; padding: 24px 0; }
+  .profile h1 { font-size: 2.58rem; }
+  .profile .bio { font-size: 1rem; }
+  .portrait { grid-row: span 2; }
+  .profiles { grid-column: 1 / -1; justify-content: space-between; }
+  .overview { grid-template-columns: 1fr 1fr; }
+  .timeline li { grid-template-columns: 68px 1fr; gap: 8px; }
+  .degrees li { grid-template-columns: 134px 1fr; }
+  .timeline li > :first-child { font-size: .85rem; }
+  article { grid-template-columns: 185px minmax(0, 1fr); gap: 21px; }
+  .grants li { grid-template-columns: 142px 1fr auto; }
 }
-
-/* --- 4. 强力统一按钮样式 (PDF/PPT/Bib) --- */
-.paper-buttons a, 
-.paper-buttons button, 
-.bib-btn {
-  -webkit-appearance: none !important;
-  -moz-appearance: none !important;
-  appearance: none !important;
-  
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  
-  height: 28px !important;       
-  line-height: 1 !important;
-  padding: 0 12px !important;
-  margin: 0 !important;
-  
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  font-family: system-ui, -apple-system, sans-serif !important;
-  vertical-align: middle !important;
-  
-  /* 统一颜色：淡蓝底+深蓝字 */
-  color: #0366d6 !important; 
-  background-color: #f1f8ff !important;
-  background-image: none !important;
-  border: 1px solid rgba(27,31,35,0.15) !important;
-  border-radius: 4px !important;
-  text-decoration: none !important;
-  cursor: pointer;
-  box-sizing: border-box !important;
-  transition: all 0.2s ease;
+@media (max-width: 740px) {
+  html { scroll-padding-top: 74px; }
+  body { font-size: 15px; }
+  .wrap { width: calc(100% - 36px); }
+  .masthead .wrap { height: 53px; }
+  .masthead nav { font-size: .88rem; gap: 7px; }
+  .masthead .school { max-width: calc(100% - 168px); }
+  #theme { margin: 0 -4px; }
+  h2 { font-size: 1.58rem; margin-bottom: 12px; }
+  h3 { font-size: 1rem; }
+  .profile { grid-template-columns: 94px minmax(0, 1fr); gap: 11px 16px; padding: 23px 0 18px; }
+  .profile h1 { font-size: 1.65rem; line-height: 1.14; }
+  .profile h1 span { font-size: .69em; margin: 0; }
+  .portrait { grid-row: auto; }
+  .profile .role { font-size: .85rem; margin-top: 5px; }
+  .profile .role span { padding: 0; }
+  .profile .affiliation { font-size: .81rem; line-height: 1.45; margin-top: 3px; }
+  .profile .bio { grid-column: 1 / -1; font-size: .96rem; }
+  .profiles { gap: 1px 16px; justify-content: flex-start; font-size: .88rem; }
+  .profiles > a, .profiles summary { min-height: 32px; }
+  .overview, .columns { display: block; }
+  .overview, main > section:not(.profile), .background { padding: 21px 0; }
+  .columns > :last-child, #-news { margin-top: 21px; }
+  #-news { border-top: 1px solid $rule; padding-top: 20px; }
+  .overview h2 { margin-bottom: 8px; }
+  .timeline li + li { margin-top: 10px; }
+  #research p { font-size: .91rem; }
+  .actions { font-size: .88rem; gap: 8px; }
+  .section-head { margin-bottom: 12px; }
+  .action, #show-all { padding: 6px 11px; }
+  article { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 12px; padding: 19px 0; }
+  article h3 { font-size: 1.12rem; }
+  article .authors, article .contribution { font-size: .92rem; }
+  .paper-figure { width: 100%; max-width: 310px; align-self: center; }
+  .paper-links { margin-top: 7px; }
+  .paper-links > * { line-height: 2.25; }
+  .grants li { grid-template-columns: 1fr auto; gap: 4px; }
+  .grants li > div { grid-row: 2; grid-column: 1 / -1; }
+  .grants strong, article h3 { display: block; text-wrap: balance; }
+  .grants li > span, .grants p { font-size: .85rem; }
+  .archive summary { font-size: .9rem; }
+  dialog { padding: 13px; }
+  dialog pre { padding: 11px; font-size: 13px; }
 }
-
-/* 悬停状态 */
-.paper-buttons a:hover, 
-.paper-buttons button:hover,
-.bib-btn:hover {
-  background-color: #0366d6 !important;
-  color: #ffffff !important;
-  border-color: #0366d6 !important;
-  text-decoration: none !important;
+@media (max-width: 400px) {
+  .profile { grid-template-columns: 86px 1fr; gap: 11px 13px; }
+  .profile h1 { font-size: 1.46rem; }
+  .profiles { column-gap: 12px; }
+  .profiles .ai { font-size: 1.1em; }
+  .profile .role { font-size: .8rem; }
+  .profile .affiliation { font-size: .78rem; }
 }
-
-.paper-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-    align-items: center; 
+@media (max-width: 380px) {
+  .profile h1 { font-size: 1.32rem; }
+  .profiles { column-gap: 10px; font-size: .83rem; }
+  .profiles .join span { display: none; }
+  .profiles .icon { width: 16px; }
+  .profiles > a { gap: 4px; }
 }
-
-/* --- 5. 其他文本对齐优化 --- */
-.page__content p, 
-.page__content li {
-  text-align: justify;
-  hyphens: auto;
+@import 'terminal';
+@media (prefers-reduced-motion: reduce) { .portrait .flipper { transition: none; } }
+@media print {
+  .masthead, .profiles, .paper-links, .actions, .visitors, footer a { display: none; }
+  .wrap { width: 100%; }
+  article, .grants li { break-inside: avoid; }
+  a { color: inherit; }
 }
-
-/* =======================================================
-   Avatar Flip Effect (头像翻转特效 - 移动端适配版)
-   ======================================================= */
-
-/* 1. 容器设置 */
-.flip-container {
-  perspective: 1000px;
-  width: 150px;  /* 固定宽度 */
-  height: 150px; /* 固定高度 */
-  margin: 0 auto;
-  cursor: pointer;
-  display: block !important; 
-  
-  /* --- 关键修复：防止在手机上被挤扁 --- */
-  min-width: 150px !important; /* 强制最小宽度 */
-  flex-shrink: 0 !important;   /* 禁止 Flex 布局压缩它 */
-}
-
-/* 鼠标悬停时：触发内部旋转 */
-.flip-container:hover .flipper {
-  transform: rotateY(180deg);
-}
-
-/* 2. 翻转核心 */
-.flipper {
-  transition: 0.6s;
-  transform-style: preserve-3d;
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-/* 3. 正反面通用样式 */
-.front, .back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; /* 兼容 Safari */
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  overflow: hidden;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  
-  /* 修复部分手机浏览器圆角溢出/闪烁问题 */
-  transform: translateZ(0); 
-  -webkit-transform: translateZ(0); 
-  -webkit-mask-image: -webkit-radial-gradient(white, black); /* 强力修复圆角遮罩 */
-  mask-image: radial-gradient(white, black); /* 标准写法，兼容未来 */
-}
-
-/* 正面：默认状态 */
-.front {
-  z-index: 2;
-  transform: rotateY(0deg);
-}
-
-/* 反面：初始翻转180度 */
-.back {
-  transform: rotateY(180deg);
-  background: #f0f0f0; 
-}
-
-/* 4. 图片强制填满圆形 */
-.author__avatar_img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
-}
-
-/* 5. 覆盖原主题干扰 */
-.sidebar .author__avatar {
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
-}
-
-/* =======================================================
-   Mobile Layout Fix (手机端布局强制垂直居中)
-   ======================================================= */
-
-/* 针对手机和平板竖屏 (宽度小于 768px) */
-@media screen and (max-width: 768px) {
-  
-  /* 1. 侧边栏容器：强制占满宽度，取消浮动 */
-  .sidebar {
-    width: 100% !important;
-    float: none !important;
-    margin-bottom: 20px !important;
-    padding: 0 10px !important; /* 左右留点缝隙 */
-  }
-
-  /* 2. 个人信息盒子：强制改为“垂直”排列 (Column) */
-  /* 这就是解决“挤在右边”的核心代码 */
-  .profile_box {
-    display: flex !important;
-    flex-direction: column !important; /* 上下排列 */
-    align-items: center !important;    /* 水平居中 */
-    justify-content: center !important;
-    width: 100% !important;
-  }
-
-  /* 3. 头像容器：确保居中，并给底部加点距离 */
-  .flip-container {
-    margin: 0 auto 15px auto !important; /* 上右下左 */
-    /* 再次确保不会被挤压 */
-    min-width: 150px !important;
-    width: 150px !important;
-  }
-
-  /* 4. 文字区域 (名字/简介)：去掉左侧边距，强制居中 */
-  .author__content {
-    width: 100% !important;
-    margin-left: 0 !important;
-    padding-left: 0 !important;
-    text-align: center !important;
-    margin-bottom: 15px !important;
-  }
-
-  /* 5. 名字显示优化 */
-  .author__name {
-    margin-bottom: 10px !important;
-  }
-
-  /* 6. 社交链接/详细信息：强制居中 */
-  .author__urls-wrapper {
-    width: 100% !important;
-    text-align: center !important;
-    display: block !important;
-  }
-  
-  /* 列表项内容居中 */
-  .author__urls.social-icons {
-    display: inline-block !important; 
-    text-align: center !important;
-    width: 100% !important;
-  }
-  
-  .author__urls li {
-    text-align: center !important; /* 让Email/Scholar等文字也居中 */
-    white-space: normal !important; /* 允许长文字换行，防止撑破屏幕 */
-  }
-}
-
-/* =======================================================
-   3. Map Widget Styling (地图组件美化)
-   ======================================================= */
-.sidebar-map-container {
-  margin-top: 20px;
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid #f0f0f0; /* 极淡的边框 */
-  border-radius: 8px;        /* 圆角 */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* 悬浮阴影 */
-  overflow: hidden;
-  text-align: center;
-  transition: transform 0.2s;
-
-  &:hover {
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-  }
-}
-
-.map-header {
-  background: #f8f9fa; /* 浅灰背景标题栏 */
-  padding: 8px 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: #555;
-  border-bottom: 1px solid #eee;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  
-  i {
-    margin-right: 6px;
-    color: #00369f; /* 配合您主题的蓝色 */
-  }
-}
-
-.map-content {
-  padding: 10px;
-  min-height: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-
-/* =======================================================
-   4. Mobile Layout Optimization (移动端深度定制)
-   ======================================================= */
-
-/* 定义一个仅在手机端显示的类 (用于底部的地图) */
-.mobile-only-map {
-  display: none; /* 电脑端默认隐藏 */
-}
-
-@media screen and (max-width: 768px) {
-  
-  /* --- 1. 隐藏多余信息 (红框区域) --- */
-  
-  /* 隐藏简介文字 (Focusing on...) */
-  .author__bio {
-    display: none !important;
-  }
-
-  /* 隐藏所有社交链接/地址/Email (红框里的核心内容) */
-  .author__urls-wrapper {
-    display: none !important;
-  }
-
-  /* 隐藏侧边栏里的那个地图 (防止它出现在头像下面) */
-  .sidebar .sidebar-map-container {
-    display: none !important;
-  }
-
-  /* --- 2. 开启底部地图显示 --- */
-  .mobile-only-map {
-    display: block !important; /* 手机端显示 */
-    margin-top: 40px;
-    padding-bottom: 20px;
-  }
-
-  /* --- 3. 布局微调 (保留头像和名字居中) --- */
-  .sidebar {
-    width: 100% !important;
-    float: none !important;
-    margin-bottom: 10px !important; /* 减小底部间距，因为下面没内容了 */
-    padding: 0 !important;
-  }
-
-  .profile_box {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    background: transparent !important;
-    padding-top: 10px !important;
-  }
-
-  /* 头像保持圆形且居中 */
-  .flip-container {
-    margin: 0 auto 10px auto !important;
-    min-width: 140px !important;
-    width: 140px !important;
-    height: 140px !important;
-  }
-
-  /* 名字样式 */
-  .author__content {
-    width: 100% !important;
-    text-align: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .author__name {
-    font-size: 1.5em !important;
-    margin-bottom: 5px !important;
-  }
-}
-
-/* =======================================================
-   5. Desktop Sidebar Spacing (电脑端侧边栏间距优化)
-   ======================================================= */
-
-/* 仅在电脑/平板端生效 (因为手机端我们已经把这些隐藏或重排了) */
-@media screen and (min-width: 769px) {
-  
-  /* 1. 名字 (Lingxiao Yang) 下方的间距 */
-  .author__content .author__name {
-    margin-bottom: 20px !important; /* 拉开名字和简介的距离 */
-    padding-bottom: 5px !important; /* 微调内边距 */
-  }
-
-  /* 2. 简介 (Focusing on...) 的间距 */
-  .author__bio {
-    margin-top: 0 !important;
-    margin-bottom: 25px !important; /* 拉开简介和下方链接列表的距离 */
-    line-height: 1.6 !important;    /* 增加行高，让文字阅读更舒服 */
-  }
-
-  /* 3. 社交链接列表 (Email, Scholar...) */
-  .author__urls.social-icons {
-    margin-top: 0 !important;
-  }
-
-  /* 每一行链接的间距 */
-  .author__urls.social-icons li {
-    margin-bottom: 12px !important; /* 让每一行链接之间不要贴得太近 */
-    line-height: 1.5 !important;
-  }
-
-  /* 4. 图标微调：固定宽度，确保文字垂直对齐 */
-  .author__urls.social-icons li i {
-    width: 26px !important; /* 固定图标区域宽度 */
-    text-align: center;     /* 图标居中 */
-    margin-right: 5px !important;
-  }
-
-  /* 5. 地图上方的间距 */
-  .sidebar-map-container {
-    margin-top: 35px !important; /* 地图和上面列表的距离 */
-  }
-}
-/* Reveal the contact address on hover, keyboard focus, or a tap on the icon. */
-.contact-email {
-  display: inline-flex;
-  position: relative;
-  vertical-align: baseline;
-}
-
-.contact-email__button {
-  appearance: none;
-  border: 0;
-  padding: 0 0.2em;
-  background: transparent;
-  color: #0366d6;
-  font: inherit;
-  cursor: pointer;
-}
-
-.contact-email__button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-
-.contact-email__tooltip {
-  position: absolute;
-  bottom: calc(100% + 0.4em);
-  right: 0;
-  z-index: 20;
-  width: max-content;
-  max-width: 18rem;
-  max-width: calc(100vw - 2rem);
-  padding: 0.5em 0.7em;
-  border: 1px solid #d0d7de;
-  border-radius: 5px;
-  background: #fff;
-  color: #24292f;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  font-size: 0.85em;
-  line-height: 1.4;
-  text-align: left;
-  white-space: normal;
-  visibility: hidden;
-  opacity: 0;
-}
-
-.contact-email:hover .contact-email__tooltip,
-.contact-email:focus-within .contact-email__tooltip {
-  visibility: visible;
-  opacity: 1;
-}
-
-/* Narrow-screen reading and touch targets. */
-@media screen and (max-width: 768px) {
-  .page__content p, .page__content li, .paper-box .paper-box-text p {
-    text-align: left;
-    hyphens: none;
-    overflow-wrap: anywhere;
-  }
-  .page__content h1, .page__content h2 { overflow-wrap: anywhere; }
-  .paper-box { padding: 16px; }
-  .paper-box .paper-box-text { min-width: 0; }
-  .paper-buttons a, .paper-buttons button, .bib-btn { min-height: 40px; }
-  .contact-email__button { min-width: 40px; min-height: 40px; }
-  .contact-email__tooltip {
-    position: fixed;
-    top: auto;
-    bottom: 1rem;
-    left: 1rem;
-    right: 1rem;
-    width: auto;
-    max-width: none;
-  }
-}
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .flip-container:hover .flipper { transform: none; }
-  .paper-box:hover { transform: none; }
-}
-
-/* Local citation badge: no external image request is needed. */
-.citation-badge {
-  display: inline-flex;
-  vertical-align: middle;
-  font: 11px/1.5 system-ui, sans-serif;
-  border-radius: 3px;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.citation-badge__label { background: #f1f3f5; color: #444; padding: 1px 5px; }
-.citation-badge__count { background: #007ec6; color: white; padding: 1px 5px; min-width: 2em; text-align: center; }
-.visitor-map-frame { display: block; }

@@ -1,25 +1,12 @@
-# main links links
 main:
-  - title: "About Me"
-    url: "/#about-me"
-
-  - title: "News"
-    url: "/#-news"
-
-  - title: "Publications"
-    url: "/#-publications"
-
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
-
-  - title: "Education"
-    url: "/#-education"
-
-  - title: "Invited Talks"
-    url: "/#-invited-talks"
-
-  - title: "Academic Services"
-    url: "/#-academic-services"
-
-  - title: "Team"
-    url: "/#-team"
+  - { title: About, id: about-me }
+  - { title: Research, id: research }
+  - { title: Publications, id: -publications }
+  - { title: Projects, id: -projects }
+  - { title: Students, id: -team }
+more:
+  - { title: News, id: -news }
+  - { title: Honors and awards, id: -honors-and-awards }
+  - { title: Academic services, id: -academic-services }
+  - { title: Education, id: -education }
+  - { title: Invited talks, id: -invited-talks }

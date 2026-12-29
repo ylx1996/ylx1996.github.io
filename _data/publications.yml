@@ -1,0 +1,51 @@
+# Presentation only. Titles, authors, years, DOIs and citations come from files/lxyang-260205.bib.
+selected:
+  yang2026cross:
+    venue: NSS
+    award: Best Paper Award
+    image: nss26-award.jpg
+    alt: NSS 2026 Best Paper Award certificate for CROSS
+    url: https://mp.weixin.qq.com/s/1iO75hsM0fxNDqhgnoqojw
+    summary: CROSS addresses how blockchains can synchronize their state during recovery.
+  yang2025acbaas:
+    venue: IEEE TSC
+    image: ac-baas.png
+    alt: AC-BaaS committees and the workflow for a cross-chain transaction
+    pdf: AC-BaaS_An_Asynchronous_Cross-Blockchain_as_a_Service_for_the_Internet_of_Things.pdf
+    summary: AC-BaaS uses a multilevel buffer to keep transactions in order across IoT blockchains that operate asynchronously.
+  yang2025asyncsc:
+    venue: IEEE INFOCOM
+    image: infocom25.png
+    alt: AsyncSC sidechain for data exchange across IoT domains
+    pdf: AsyncSC_An_Asynchronous_Sidechain_for_Multi-Domain_Data_Exchange_in_Internet_of_Things.pdf
+    slides: 2025infocom-yang.pptx
+    summary: AsyncSC lets IoT devices exchange data across domains even when their network connections are intermittent.
+  yang2025hicocs:
+    venue: IEEE TC
+    image: tc25.png
+    alt: HiCoCS cross-shard transaction processing on a permissioned blockchain
+    pdf: HiCoCS_High_Concurrency_Cross-Sharding_on_Permissioned_Blockchains.pdf
+    slides: TC25-Intro.pptx
+    summary: HiCoCS uses composite keys to let shards process transactions in parallel without conflicting updates.
+  yang2023optimal:
+    venue: IEEE ICDCS
+    image: icdcs23.png
+    alt: Payment paths and hubs in the Splicer payment channel network
+    pdf: Optimal_Hub_Placement_and_Deadlock-Free_Routing_for_Payment_Channel_Network_Scalability.pdf
+    slides: 230720icdcs-slide-yang.pptx
+    summary: Splicer distributes payments across several hubs to balance traffic and prevent routing deadlocks.
+
+# Abbreviations and topics are optional; new records also work without these overrides.
+venues:
+  dong2024survey: BlockSys 2024 proceedings, published
+  yang2025share: arXiv
+  guo2025mhcertchain: IEEE TSC
+  xue2026communication: ICIC
+  ma2023link: JISE
+links:
+  ma2023link: https://openurl.ebsco.com/EPDB%3Agcd%3A1%3A14493473/detailv2?sid=ebsco%3Aplink%3Ascholar&id=ebsco%3Agcd%3A173635392&crl=c&link_origin=scholar.google.com.hk
+topics:
+  Scalability: [yang2023optimal, yang2020secure, yang2025hicocs, yang2025share, dong2024survey]
+  Data interaction: [yang2026cross, yang2025acbaas, yang2025asyncsc, tong2023ti, li2024blockchain, yang2023generic]
+  Security: [yang2019abnormal, guo2025mhcertchain, hui2021takap, tong2020b]
+  Networks and services: [ma2020blockchain, ma2022link, ma2023link, xue2026communication, xue2026aoi, xue2026scene]

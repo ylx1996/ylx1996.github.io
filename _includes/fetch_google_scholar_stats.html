@@ -1,52 +1,18 @@
-<script>
-    $(document).ready(function () {
-        // Count the same canonical bibliography used by the Full BibTeX page.
-        var paperCount = document.getElementById('publication-count');
-        if (paperCount) {
-            fetch({{ '/files/lxyang-260205.bib' | relative_url | jsonify }}, { cache: 'no-cache' })
-                .then(function (response) {
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    return response.text();
-                })
-                .then(function (text) {
-                    var entries = text.match(/^@(?:inproceedings|article|misc)\s*\{/gim) || [];
-                    if (!entries.length) throw new Error('No bibliography entries.');
-                    paperCount.textContent = (Math.floor(entries.length / 10) * 10) + '+ ';
-                })
-                .catch(function () {
-                    // Keep the grammatical sentence without a count when unavailable.
-                    console.warn('Bibliography count could not be loaded.');
-                });
-        }
-
-        // Publish validated data with the site; no third-party request on page load.
-        var data = {{ site.data.scholar | jsonify }};
-        var scholarUrl = {{ site.author.googlescholar | jsonify }};
-        var expectedId = new URL(scholarUrl).searchParams.get('user');
-        (function (data) {
-            if (!data) return;
-            var publications = data.publications || {};
-            var paperIds = Object.keys(publications);
-            // Reject legacy template data even when its top-level ID was edited.
-            if (data.scholar_id !== expectedId ||
-                !Number.isInteger(data.citedby) || data.citedby < 0 ||
-                paperIds.some(function (id) { return id.indexOf(expectedId + ':') !== 0; })) {
-                console.warn('Google Scholar statistics failed author validation.');
-                return;
-            }
-            var badge = document.getElementById('google-scholar-citations');
-            if (badge) {
-                badge.setAttribute('aria-label', 'Google Scholar citations: ' + data.citedby);
-                badge.title = 'Google Scholar; updated ' + data.updated;
-            }
-            var total = document.getElementById('total_cit');
-            if (total) total.textContent = data.citedby;
-            Array.prototype.forEach.call(document.getElementsByClassName('show_paper_citations'), function (element) {
-                var paper = publications[element.getAttribute('data')];
-                if (paper && Number.isInteger(paper.num_citations) && paper.num_citations >= 0) {
-                    element.textContent = '| Citations: ' + paper.num_citations;
-                }
-            });
-        }(data));
-    });
-</script>
+{% assign scholar = site.data.scholar %}
+{% assign expected_id = site.author.googlescholar | split: 'user=' | last | split: '&' | first %}
+{% assign prefix = expected_id | append: ':' %}
+{% assign valid_profile = true %}
+{% assign expected_name = site.author.name | split: ' (' | first %}
+{% assign integer_count = scholar.citedby | plus: 0 | floor %}
+{% unless scholar.scholar_id == expected_id and scholar.name == expected_name and scholar.citedby == integer_count and integer_count >= 0 and scholar.publications.size > 0 and scholar.updated %}
+  {% assign valid_profile = false %}
+{% endunless %}
+{% for item in scholar.publications %}
+  {% assign start = item[0] | slice: 0, prefix.size %}
+  {% if start != prefix %}{% assign valid_profile = false %}{% break %}{% endif %}
+{% endfor %}
+<a href="{{ site.author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar
+  {% if valid_profile %}
+  <span id="google-scholar-citations" title="Google Scholar; checked {{ scholar.updated | escape }}"><span id="total_cit">{{ scholar.citedby }}</span> citations</span>
+  {% endif %}
+</a>

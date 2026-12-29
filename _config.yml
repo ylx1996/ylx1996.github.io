@@ -7,7 +7,8 @@
 
 # Site Settings
 title                    : "Lingxiao Yang (杨凌霄)"
-description              : "Research on blockchain scalability, blockchain security, and AI security."
+description              : "Lingxiao Yang, lecturer and master's supervisor at Shaanxi Normal University. Research on blockchain scalability, trusted data interaction, AI security, and Crypto for AI."
+url                      : "https://ylx1996.github.io"
 repository               : "ylx1996/ylx1996.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -22,7 +23,7 @@ baidu_site_verification  : code-ZxFK3f4pfb
 # Site Author
 author:
   name:            "Lingxiao Yang (杨凌霄)"
-  avatar           : "/images/avatars/lx_profile.jpg"
+  avatar           : "/images/avatars/lingxiao-yang.jpg"
   bio              : 
   location         : "SNNU, Xi'an, China"
   employer         : 
@@ -62,8 +63,10 @@ author:
 # Reading Files
 include:
   - .htaccess
-  - _pages
   - files
+  - _papers
+  - _PPT
+  - _meetings
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -90,6 +93,7 @@ exclude:
   - vendor
   - google_scholar_crawler
   - github_myprofile_updater
+  - scripts
 keep_files:
   - .git
   - .svn
@@ -153,6 +157,7 @@ whitelist:
   - jekyll-gist
   - jekyll-feed
   - jemoji
+  - jekyll-redirect-from
 
 
 # HTML Compression

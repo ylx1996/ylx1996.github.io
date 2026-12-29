@@ -1,0 +1,65 @@
+{%- assign highlight = publications.selected[include.key] -%}
+{%- assign lines = include.record | split: newline -%}
+{%- assign venue = '' -%}
+{%- assign doi = '' -%}
+{%- assign url = '' -%}
+{%- assign preprint = false -%}
+{%- for line in lines -%}
+  {%- assign pair = line | strip | split: ' = {' -%}
+  {%- if pair.size < 2 %}{% continue %}{% endif -%}
+  {%- assign ending = pair.last | slice: -1 -%}
+  {%- assign length = pair.last.size | minus: 1 -%}
+  {%- if ending == ',' %}{% assign length = length | minus: 1 %}{% endif -%}
+  {%- assign value = pair.last | slice: 0, length -%}
+  {%- case pair.first -%}
+    {%- when 'title' %}{% assign title = value -%}
+    {%- when 'author' %}{% assign names = value | split: ' and ' -%}
+    {%- when 'year' %}{% assign year = value -%}
+    {%- when 'journal', 'booktitle' %}{% assign venue = value | replace: '\&', '&' -%}
+    {%- when 'doi' %}{% assign doi = value -%}
+    {%- when 'url' %}{% assign url = value -%}
+    {%- when 'howpublished', 'archiveprefix' -%}
+      {%- assign venue = value -%}
+      {%- if value == 'arXiv' or value == 'TechRxiv' %}{% assign preprint = true %}{% endif -%}
+  {%- endcase -%}
+{%- endfor -%}
+{%- if preprint %}{% assign preprints = preprints | plus: 1 %}{% endif -%}
+{%- if doi != '' %}{% assign url = doi | prepend: 'https://doi.org/' %}{% endif -%}
+{%- assign url = url | default: highlight.url | default: publications.links[include.key] -%}
+{%- if venue contains '(NaNA)' %}{% assign venue = 'NaNA' %}{% endif -%}
+{%- assign venue = highlight.venue | default: publications.venues[include.key] | default: venue -%}
+{%- assign topic = '' -%}
+{%- for group in publications.topics -%}
+  {%- if group[1] contains include.key %}{% assign topic = group[0] %}{% break %}{% endif -%}
+{%- endfor -%}
+<article id="{{ include.key }}" data-year="{{ year }}" data-topic="{{ topic | escape }}"{% if highlight %} class="featured"{% else %} hidden{% endif %}>
+  {% if highlight %}
+  <a class="paper-figure" href="{{ highlight.image | prepend: '/images/' | relative_url }}" title="Enlarge image" aria-label="Enlarge: {{ highlight.alt | escape }}">
+    {% assign thumb = highlight.image | split: '.' | first | append: '-thumb.webp' | prepend: '/images/' %}
+    <img loading="lazy" decoding="async" src="{{ thumb | relative_url }}" alt="{{ highlight.alt | escape }}">
+    {% include icon.html name='search-plus' %}
+  </a>
+  {% endif %}
+  <div class="paper-text">
+    <div class="venue">{{ venue | escape }} {{ year }}{% if preprint %} · Preprint{% endif %}
+      {% if highlight.award %}<span class="award">{% include icon.html name='award' %} {{ highlight.award }}</span>{% endif %}
+    </div>
+    <h3>{% if url %}<a href="{{ url | escape }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</h3>
+    <p class="authors">
+      {%- for person in names -%}
+        {%- assign name = person | split: ', ' | reverse | join: ' ' -%}
+        {%- if name == 'Lingxiao Yang' or name == '杨凌霄' -%}<strong>{{ name }}{% if include.key == 'dong2024survey' %}<sup title="Corresponding author">*</sup>{% endif %}</strong>{%- else -%}{{ name | escape }}{%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+    {% if highlight %}<p class="contribution">{{ highlight.summary }}</p>{% endif %}
+    <div class="paper-links">
+      {% if url %}<a href="{{ url | escape }}">{% if highlight.award and doi == '' %}Award news{% elsif preprint %}Preprint{% else %}Paper{% endif %}</a>{% endif %}
+      {% if highlight.award %}<a href="{{ highlight.image | prepend: '/images/' | relative_url }}">Certificate</a>{% endif %}
+      {% if highlight.pdf %}<a href="{{ highlight.pdf | prepend: '/_papers/' | relative_url }}">PDF</a>{% endif %}
+      {% if highlight.slides %}<a href="{{ highlight.slides | prepend: '/_PPT/' | relative_url }}" download>Slides</a>{% endif %}
+      <button type="button" class="bib-btn" aria-haspopup="dialog" aria-label="BibTeX for {{ title | escape }}" hidden>BibTeX</button>
+      <template>{{ include.record | strip | escape }}</template>
+    </div>
+  </div>
+</article>

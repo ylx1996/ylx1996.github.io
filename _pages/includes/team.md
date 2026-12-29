@@ -1,18 +1,25 @@
-# <img src='{{ '/images/aixlab-shield.png' | relative_url }}' alt='' style="width: auto; height: 1.2em; vertical-align: middle;"> Team
-Dr. Yang founded **[AIxLab (爱可思实验室)](https://snnuaixlab.github.io/aixlab/)** at Shaanxi Normal University. The lab focuses on AI security, including the security and trustworthiness of large language models, multimodal models, and AI agents. Its research also covers trusted data interaction and blockchain scalability and security. The name stands for *Artificial Intelligence eXtended*, with X representing multimodality, exploration of the unknown, and future intelligence.
-
-Together with undergraduate students from SNNU, Dr. Yang also established the **"Academic Bridge" research group**. The group focuses primarily on AI, including computer vision (CV), natural language processing (NLP), and multimodal learning. Its research also covers Web3, blockchain, and cybersecurity.
-
-[Lab homepage](https://snnuaixlab.github.io/aixlab/) · [Research](https://snnuaixlab.github.io/aixlab/#research) · [Join us](https://snnuaixlab.github.io/aixlab/#join)
-
-## "Academic Bridge" Courses
-- [Introduction to Python and Practical Programming](https://zhangenze-1307536272.cos.ap-guangzhou.myqcloud.com/html/python-lesson/index.html), instructor: Enze Zhang (张恩泽), [bilibili](https://space.bilibili.com/517816382/lists?sid=6555063&spm_id_from=333.788.0.0)
-
-## "Academic Bridge" Group Meetings
-- [20251012-启动会](https://github.com/ylx1996/ylx1996.github.io/blob/main/_meetings/20251012.pdf)
-- [20251024-从入门到精通：学术论文的阅读、思考与呈现](https://github.com/ylx1996/ylx1996.github.io/blob/main/_meetings/20251024.pdf)
-
-## AIxLab Tools
-- [NodeShell](https://github.com/AzureLandin/NodeShell): a cross-platform SSH and shell tool developed by AIxLab, supporting terminal sessions, SFTP file transfers, and remote host management.
-
-<div id="mobile-map-placeholder"></div>
+<section id="-team" aria-labelledby="students-title">
+  <h2 id="students-title">For students <span lang="zh-Hans">招生与科研实习</span></h2>
+  <div class="columns">
+    <div>
+      <p>I welcome inquiries from prospective master’s students and undergraduates interested in research. Tell me about a question you would like to explore and any relevant coursework or projects.</p>
+      <p lang="zh-Hans">欢迎有意报考硕士研究生或参加本科科研实习的同学联系我。如果你对人工智能安全、多模态学习、区块链或智能体协作感兴趣，来信可简要介绍学习经历、想研究的问题，以及做过的项目或代码。</p>
+      <p class="address">{% include icon.html name='envelope' %} lxyang [at] snnu [dot] edu [dot] cn</p>
+    </div>
+    <div>
+      <h3><a href="https://snnuaixlab.github.io/aixlab/"><img class="lab-logo" src="{{ '/images/aixlab-wordmark.png' | relative_url }}" alt="AIxLab" width="640" height="133"> <span lang="zh-Hans">爱可思实验室</span></a></h3>
+      <p>At AIxLab, we study trustworthy AI systems, secure data exchange and blockchain scalability. <a href="https://snnuaixlab.github.io/aixlab/#research">Research</a> · <a href="https://snnuaixlab.github.io/aixlab/#join">Join us</a></p>
+      <h3><a href="https://snnuaixlab.github.io/aixlab/#team">Academic Bridge <span lang="zh-Hans">科研小组</span></a></h3>
+      <p>SNNU undergraduates and I started this group to study computer vision, natural language processing and multimodal learning, as well as Web3 and cybersecurity.</p>
+    </div>
+  </div>
+  <details class="archive">
+    <summary>Courses, group meetings and tools · 学习资料 {% include icon.html name='angle-down' %}</summary>
+    <ul>
+      <li><a href="https://zhangenze-1307536272.cos.ap-guangzhou.myqcloud.com/html/python-lesson/index.html">Introduction to Python and Practical Programming</a> by Enze Zhang (张恩泽) · <a href="https://space.bilibili.com/517816382/lists?sid=6555063&amp;spm_id_from=333.788.0.0">bilibili</a></li>
+      <li lang="zh-Hans"><a href="{{ '/_meetings/20251012.pdf' | relative_url }}">2025.10.12 · 启动会（PDF）</a></li>
+      <li lang="zh-Hans"><a href="{{ '/_meetings/20251024.pdf' | relative_url }}">2025.10.24 · 从入门到精通：学术论文的阅读、思考与呈现（PDF）</a></li>
+      <li><a href="https://github.com/AzureLandin/NodeShell">NodeShell</a> · AIxLab’s cross-platform tool for SSH terminals, SFTP file transfers and remote host management.</li>
+    </ul>
+  </details>
+</section>

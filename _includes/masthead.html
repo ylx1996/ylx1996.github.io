@@ -1,16 +1,22 @@
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me">Homepage</a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
+<header class="masthead">
+  <div class="wrap">
+    <a class="school" href="https://ccs.snnu.edu.cn/index.htm" aria-label="School of Artificial Intelligence and Computer Science, Shaanxi Normal University">
+      <img src="{{ '/images/snnu-aicc.png' | relative_url }}" alt="陕西师范大学 人工智能与计算机学院" width="680" height="98">
+    </a>
+    <nav id="site-nav" aria-label="Main">
+      {% for link in site.data.navigation.main %}
+      <a href="#{{ link.id }}"{% if link.title != 'Publications' %} class="wide"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+      <button id="theme" type="button" aria-label="Switch to light theme" hidden>{% include icon.html name='sun' %}{% include icon.html name='moon' %}</button>
+      <details class="nav-more">
+        <summary><span class="wide">More {% include icon.html name='angle-down' %}</span><span class="narrow">{% include icon.html name='bars' %}<span class="sr-only">Menu</span></span></summary>
+        <div class="popover">
+          {% for link in site.data.navigation.main %}{% if link.title != 'Publications' %}
+          <a class="narrow" href="#{{ link.id }}">{{ link.title }}</a>
+          {% endif %}{% endfor %}
+          {% for link in site.data.navigation.more %}<a href="#{{ link.id }}">{{ link.title }}</a>{% endfor %}
+        </div>
+      </details>
+    </nav>
   </div>
-</div>
+</header>

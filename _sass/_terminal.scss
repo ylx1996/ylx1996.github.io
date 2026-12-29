@@ -1,0 +1,65 @@
+// Keep prose in the system text face. Terminal typography is for navigation and labels.
+@media screen {
+  html:not([data-theme='light']) {
+    $screen: #101719;
+    $text: #e3e9e6;
+    $dim: #b2c2c1;
+    $link: #84d9ff;
+    $green: #76edb3;
+    $line: #324448;
+    $amber: #ffcc80;
+    $mono: Consolas, 'Liberation Mono', monospace;
+
+    color-scheme: dark;
+    &, body, .masthead, .popover, dialog, select, .skip:focus { background: $screen; color: $text; }
+    .masthead { border-top: 2px solid $green; border-bottom-color: $line; }
+    .school img { filter: brightness(0) invert(1); opacity: .92; }
+    a, button, summary, .profiles .ai, .profile .role, .archive summary, .paper-links a, #theme { color: $link; }
+    h1, h2, h3, strong, .masthead nav > a, .masthead summary, .popover a,
+    article h3 a, #research summary, .address, .grants li > span:last-child, dialog form button { color: #f2f5f0; }
+    .masthead nav, .role, .venue, .timeline li > :first-child, .paper-links, .actions,
+    .archive summary, .grants li > span { font-family: $mono; font-weight: 400; }
+    .masthead nav > a:hover, .masthead summary:hover, article h3 a:hover, #theme:hover,
+    #research .icon, #research summary:hover, #research details[open] summary, .venue { color: $green; }
+    .profile h1, h2 { font-family: $mono; font-weight: 600; letter-spacing: -.035em; }
+    .profile h1 { font-size: 2.75rem; }
+    .profile h1 span { font-family: 'Microsoft YaHei', sans-serif; color: $dim; letter-spacing: 0; }
+    h2 { font-size: 1.62rem; }
+    h2::before { content: '// '; color: $green; font-weight: 400; }
+    .profile h1::after { content: ''; display: inline-block; width: .37em; height: .12em; background: $green; margin-left: .26em; }
+    .overview, main > section:not(.profile), .background, #-news, #research details,
+    article, .grants li + li, footer.wrap, .popover { border-color: $line; }
+    .portrait img, .paper-figure, .action, #show-all, select, .popover { border-radius: 1px; }
+    .profile .affiliation, #google-scholar-citations, .timeline li > :first-child, #research summary::after,
+    .grants p, .grants li > span, footer.wrap, article .authors, #filters, h2 span, h3 span { color: $dim; }
+    .timeline li > :first-child, .venue, .grants li > span { font-weight: 500; }
+    .timeline li > :first-child { font-size: .85rem; }
+    .timeline li { grid-template-columns: 80px 1fr; }
+    .degrees li { grid-template-columns: 150px 1fr; }
+    #-news strong, .award { color: $amber; }
+    .action, #show-all, select { border-color: #597378; }
+    .action, .action:hover { background: $green; border-color: $green; color: #0e211c; font-weight: 700; }
+    #show-all:hover, select:hover, .popover a:hover, dialog pre, dialog form button:hover { background: #1b3033; color: $text; }
+    .paper-figure, .lab-logo { background: white; }
+    .lab-logo { padding: 3px; }
+    :focus-visible { outline-color: $amber; }
+    @media (max-width: 920px) {
+      .profile h1 { font-size: 2.2rem; }
+      .profile .role { font-size: 1rem; }
+      .timeline li { grid-template-columns: 72px 1fr; }
+      .degrees li { grid-template-columns: 145px 1fr; }
+    }
+    @media (max-width: 740px) {
+      .profile h1 { font-size: 1.44rem; }
+      .profile .role { font: 600 .85rem 'Segoe UI', system-ui, sans-serif; }
+      h2 { font-size: 1.34rem; }
+      .profile h1::after { display: none; }
+      .profile h1 span { font-size: .72em; }
+      .masthead nav { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 600; }
+    }
+    @media (max-width: 380px) {
+      .profile h1 { font-size: 1.22rem; }
+      .profile .role { font-size: .8rem; }
+    }
+  }
+}
