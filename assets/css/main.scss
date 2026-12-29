@@ -120,7 +120,7 @@ html[data-theme='light'] .fa-sun, html:not([data-theme='light']) .fa-moon { disp
   details[open] summary::after { content: '−'; }
   .icon, summary:hover, details[open] summary { color: $blue; }
   p { margin: 0 0 9px 31px; font-size: .95rem; }
-  details:last-child p { margin-bottom: 0; }
+  details:last-child p:last-child { margin-bottom: 0; }
 }
 .timeline, .grants { list-style: none; padding: 0; }
 .timeline {

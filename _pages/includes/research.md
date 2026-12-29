@@ -14,6 +14,7 @@
   </details>
   <details name="research-topic" id="crypto-for-ai" open>
     <summary>{% include icon.html name='project-diagram' %} Crypto for AI</summary>
-    <p>When AI agents buy services or collaborate on behalf of users, how do blockchain-based payments, smart contracts, and token incentives compare with centralized alternatives?</p>
+    <p><strong>Cryptoeconomics.</strong> How can AI agents verify usage-based charges for each other’s services and securely settle frequent micropayments at low cost?</p>
+    <p><strong>Cryptography.</strong> How can we verify that a given model produced an output without revealing its parameters? What new cryptographic primitives might AI systems need?</p>
   </details>
 </section>
