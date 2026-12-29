@@ -1,17 +1,6 @@
 ---
 ---
 
-@import 'vendor/font-awesome/solid';
-@import 'vendor/font-awesome/mixins';
-@import 'vendor/font-awesome/core';
-// Only emit rules for icons used on the homepage.
-$icons: (angle-down: $fa-var-angle-down, arrow-right: $fa-var-arrow-right,
-  arrow-up: $fa-var-arrow-up, award: $fa-var-award, bars: $fa-var-bars,
-  copy: $fa-var-copy, cube: $fa-var-cube, envelope: $fa-var-envelope,
-  exchange-alt: $fa-var-exchange-alt, project-diagram: $fa-var-project-diagram,
-  search-plus: $fa-var-search-plus, shield-alt: $fa-var-shield-alt,
-  times: $fa-var-times, sun: $fa-var-sun, moon: $fa-var-moon);
-@each $name, $code in $icons { .fa-#{$name}::before { content: fa-content($code); } }
 
 $ink: #142d51;
 $blue: #00369f;
@@ -38,7 +27,8 @@ summary, button, select { cursor: pointer; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 img { display: block; max-width: 100%; height: auto; }
-.icon { flex: none; text-align: center; width: 20px; font-size: .95rem; }
+.icon { flex: none; vertical-align: -.12em; width: 20px; font-size: .95rem; }
+img[data-src] { visibility: hidden; }
 a, button, summary { color: $blue; text-decoration: none; }
 a:hover, .paper-links button:hover { text-decoration: underline; text-underline-offset: .2em; }
 h1, h2, h3, p, ul { margin: 0; }
@@ -184,7 +174,7 @@ article {
 .paper-figure {
   position: relative; display: block; aspect-ratio: 1.55; cursor: zoom-in;
   img { width: 100%; height: 100%; position: absolute; object-fit: contain; }
-  .icon { position: absolute; right: 0; bottom: 0; width: 25px; line-height: 25px; border-radius: 3px; background: #fff; color: $muted; }
+  .icon { position: absolute; right: 0; bottom: 0; width: 25px; height: 25px; padding: 5px; border-radius: 3px; background: #fff; color: $muted; }
   &:hover .icon { background: $blue; color: #fff; }
 }
 .paper-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 5px; font-size: .94rem; font-weight: 600; }

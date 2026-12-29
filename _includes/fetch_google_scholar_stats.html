@@ -11,7 +11,7 @@
   {% assign start = item[0] | slice: 0, prefix.size %}
   {% if start != prefix %}{% assign valid_profile = false %}{% break %}{% endif %}
 {% endfor %}
-<a href="{{ site.author.googlescholar | escape }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Google Scholar
+<a href="{{ site.author.googlescholar | escape }}">{% include icon.html name='google-scholar' academic=true %} Google Scholar
   {% if valid_profile %}
   <span id="google-scholar-citations" title="Google Scholar; checked {{ scholar.updated | escape }}"><span id="total_cit">{{ scholar.citedby }}</span> citations</span>
   {% endif %}

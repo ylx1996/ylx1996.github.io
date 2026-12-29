@@ -36,7 +36,8 @@
   {% if highlight %}
   <a class="paper-figure" href="{{ highlight.image | prepend: '/images/' | relative_url }}" title="Enlarge image" aria-label="Enlarge: {{ highlight.alt | escape }}">
     {% assign thumb = highlight.image | split: '.' | first | append: '-thumb.webp' | prepend: '/images/' %}
-    <img loading="lazy" decoding="async" src="{{ thumb | relative_url }}" alt="{{ highlight.alt | escape }}">
+    <img decoding="async" data-src="{{ thumb | relative_url }}" alt="{{ highlight.alt | escape }}">
+    <noscript><img loading="lazy" src="{{ thumb | relative_url }}" alt="{{ highlight.alt | escape }}"></noscript>
     {% include icon.html name='search-plus' %}
   </a>
   {% endif %}

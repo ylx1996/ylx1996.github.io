@@ -5,6 +5,7 @@
     {% include head/custom.html %}
   </head>
   <body>
+    {% include icon-symbols.html %}
     <a href="#about-me" class="skip">Skip to content</a>
     {% include masthead.html %}
     <main id="about-me" class="wrap" tabindex="-1">{{ content }}</main>
@@ -16,7 +17,8 @@
       </div>
       <details class="visitors">
         <summary>Visitor map {% include icon.html name='angle-down' %}</summary>
-        <iframe class="visitor-map-frame" title="Visitor map" loading="lazy" src="{{ '/visitors/' | relative_url }}" width="240" height="200"></iframe>
+        <template><iframe class="visitor-map-frame" title="Visitor map" src="{{ '/visitors/' | relative_url }}" width="240" height="200"></iframe></template>
+        <noscript><a href="{{ '/visitors/' | relative_url }}">Open visitor map</a></noscript>
       </details>
     </footer>
     <dialog id="bibModal" closedby="any" aria-labelledby="bibTitle">

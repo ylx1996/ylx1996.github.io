@@ -1,6 +1,31 @@
 (() => {
   'use strict';
 
+  // Native lazy loading can fetch several screens ahead on fast connections.
+  const images = document.querySelectorAll('img[data-src]');
+  function loadImage(image) {
+    image.src = image.dataset.src;
+    image.removeAttribute('data-src');
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        loadImage(entry.target);
+      }
+    });
+    images.forEach(image => observer.observe(image));
+  } else {
+    images.forEach(loadImage);
+  }
+
+  const visitors = document.querySelector('.visitors');
+  visitors.addEventListener('toggle', () => {
+    const template = visitors.querySelector('template');
+    if (visitors.open && template) template.replaceWith(template.content);
+  });
+
   const root = document.documentElement;
   const theme = document.getElementById('theme');
   function updateLabel() {

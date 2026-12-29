@@ -7,7 +7,7 @@
       <p class="address">{% include icon.html name='envelope' %} lxyang [at] snnu [dot] edu [dot] cn</p>
     </div>
     <div>
-      <h3><a href="https://snnuaixlab.github.io/aixlab/"><img class="lab-logo" src="{{ '/images/aixlab-wordmark.png' | relative_url }}" alt="AIxLab" width="640" height="133"> <span lang="zh-Hans">爱可思实验室</span></a></h3>
+      <h3><a href="https://snnuaixlab.github.io/aixlab/"><img class="lab-logo" data-src="{{ '/images/aixlab-wordmark.png' | relative_url }}" alt="AIxLab" width="640" height="133"><noscript>AIxLab</noscript> <span lang="zh-Hans">爱可思实验室</span></a></h3>
       <p>At AIxLab, we study trustworthy AI systems, secure data exchange and blockchain scalability. <a href="https://snnuaixlab.github.io/aixlab/#research">Research</a> · <a href="https://snnuaixlab.github.io/aixlab/#join">Join us</a></p>
       <h3><a href="https://snnuaixlab.github.io/aixlab/#team">Academic Bridge <span lang="zh-Hans">科研小组</span></a></h3>
       <p>SNNU undergraduates and I started this group to study computer vision, natural language processing and multimodal learning, as well as Web3 and cybersecurity.</p>
