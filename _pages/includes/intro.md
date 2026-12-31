@@ -1,6 +1,6 @@
 <section class="profile" aria-label="About Lingxiao Yang">
   {% include author-profile.html %}
-  <p class="bio">I study how blockchains can process more transactions and exchange data securely across networks. I also work on the security of multimodal models and AI agents. I am now exploring <a href="#crypto-for-ai">Crypto for AI</a>.</p>
+  <p class="bio">I study AI applications and their security, blockchain scalability and secure data exchange. I am now exploring <a href="#crypto-for-ai">Crypto for AI</a>.</p>
   <div class="profiles">
     <details class="contact">
       <summary>{% include icon.html name='envelope' %} Email</summary>

@@ -23,6 +23,7 @@
     </footer>
     <dialog id="bibModal" closedby="any" aria-labelledby="bibTitle">
       <form method="dialog"><h2 id="bibTitle">BibTeX</h2><button aria-label="Close citation" title="Close" autofocus>{% include icon.html name='times' %}</button></form>
+      <p id="bibNote" hidden></p>
       <pre tabindex="0"></pre>
       <button class="action" id="copyBibBtn" aria-live="polite">{% include icon.html name='copy' %}<span>Copy BibTeX</span></button>
     </dialog>

@@ -59,7 +59,9 @@
       {% if highlight.award %}<a href="{{ highlight.image | prepend: '/images/' | relative_url }}">Certificate</a>{% endif %}
       {% if highlight.pdf %}<a href="{{ highlight.pdf | prepend: '/_papers/' | relative_url }}">PDF</a>{% endif %}
       {% if highlight.slides %}<a href="{{ highlight.slides | prepend: '/_PPT/' | relative_url }}" download>Slides</a>{% endif %}
-      <button type="button" class="bib-btn" aria-haspopup="dialog" aria-label="BibTeX for {{ title | escape }}" hidden>BibTeX</button>
+      {% assign provisional = false %}
+      {% if include.key == 'yang2026cross' and doi == '' %}{% assign provisional = true %}{% endif %}
+      <button type="button" class="bib-btn" aria-haspopup="dialog" aria-label="{% if provisional %}Provisional {% endif %}BibTeX for {{ title | escape }}"{% if provisional %} data-note="Provisional citation prepared by the authors from NSS 2026 conference information. Final publication details are pending verification."{% endif %} hidden>BibTeX{% if provisional %} (provisional){% endif %}</button>
       <template>{{ include.record | strip | escape }}</template>
     </div>
   </div>

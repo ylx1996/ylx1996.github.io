@@ -9,12 +9,12 @@
     <p>I study how independent blockchains exchange data and recover consistent state when connections are intermittent. See <a href="#yang2025asyncsc">AsyncSC</a>, <a href="#yang2025acbaas">AC-BaaS</a> and <a href="#yang2026cross">CROSS</a>.</p>
   </details>
   <details name="research-topic">
-    <summary>{% include icon.html name='shield-alt' %} AI security</summary>
-    <p>I study security in computer vision, natural language processing and multimodal learning, with a focus on how large language models and AI agents use external information.</p>
+    <summary>{% include icon.html name='shield-alt' %} AI applications &amp; security</summary>
+    <p>I study applications of computer vision, natural language processing and multimodal learning. How can we make object detectors robust to image perturbations, prevent privacy leaks in generated text and identify misleading combinations of images and text?</p>
   </details>
   <details name="research-topic" id="crypto-for-ai" open>
     <summary>{% include icon.html name='project-diagram' %} Crypto for AI</summary>
-    <p><strong>Cryptoeconomics.</strong> How can AI agents verify usage-based charges for each other’s services and securely settle frequent micropayments at low cost?</p>
+    <p><strong>Cryptoeconomics.</strong> How can AI agents verify service usage and charges? How can blockchains help them settle frequent micropayments securely at low cost?</p>
     <p><strong>Cryptography.</strong> How can we verify that a given model produced an output without revealing its parameters? What new cryptographic primitives might AI systems need?</p>
   </details>
 </section>
